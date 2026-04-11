@@ -7,9 +7,6 @@ import StatsBar from './components/StatsBar';
 import ResultCard from './components/ResultCard';
 import MatchResultCard from './components/MatchResultCard';
 
-// Remove hardcoded API base URL - use proxy
-// const API = 'http://localhost:8000/api';
-
 export default function App() {
   const [activeTab, setActiveTab] = useState('detect');
   const [loading, setLoading] = useState(false);
@@ -25,15 +22,11 @@ export default function App() {
     form.append('image', file);
     form.append('method', params.method);
 
-    // We send all parameters. The Django backend can pull what it needs
-    // depending on the selected method.
+    // Only append the parameters that the backend Harris detector actually uses
     form.append('k', params.k);
-    form.append('sigma', params.method === 'sift' ? params.sift_sigma : params.sigma);
+    form.append('sigma', params.sigma);
     form.append('threshold_ratio', params.threshold_ratio);
     form.append('nms_size', params.nms_size);
-    form.append('num_octaves', params.num_octaves);
-    form.append('scales_per_octave', params.scales_per_octave);
-    form.append('contrast_thresh', params.contrast_thresh);
 
     try {
       const { data } = await axios.post('/api/detect/', form, {

@@ -58,7 +58,7 @@ def compute_sift_descriptors_for_points(gray_image: np.ndarray, keypoints: list)
             continue
             
         # 2. Extract 16x16 window and apply weights
-        window_mag = mag[r - half_window : r + half_window, c - half_window : c + half_window]
+        window_mag = mag[r - half_window : r + half_window, c - half_window : c + half_window] 
         window_ori = ori[r - half_window : r + half_window, c - half_window : c + half_window]
         window_mag = window_mag * gaussian_weights
         
